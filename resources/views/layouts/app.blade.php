@@ -33,6 +33,7 @@
 
             <div class="nav-links">
                 <a href="{{ url('/') }}">Home</a>
+                <a href="{{ url('/product') }}">Product</a>
                 <a href="{{ url('/about') }}">About</a>
                 <a href="{{ url('/contact') }}">Contact</a>
             </div>

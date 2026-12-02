@@ -8,6 +8,9 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
+Route::get('/product', function () {
+    return view('product');
+})->name('product');
 
 Route::get('/about', function () {
     return view('about');
