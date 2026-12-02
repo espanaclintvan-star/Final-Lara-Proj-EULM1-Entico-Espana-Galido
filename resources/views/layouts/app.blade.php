@@ -35,6 +35,7 @@
                 <a href="{{ url('/') }}">Home</a>
                 <a href="{{ url('/about') }}">About</a>
                 <a href="{{ url('/contact') }}">Contact</a>
+                <a href="{{ route('login') }}">Login</a>
             </div>
 
         </nav>

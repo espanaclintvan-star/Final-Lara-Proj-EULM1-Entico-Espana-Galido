@@ -1,7 +1,6 @@
 
 <?php
 
-
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,7 +11,15 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-// CONTACT PAGE - MEMBER 3
+
 Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
+
+
+Route::view('/login', 'login')->name('login');
+
+
+Route::get('/signup', function () {
+    return view('signup');
+})->name('signup');

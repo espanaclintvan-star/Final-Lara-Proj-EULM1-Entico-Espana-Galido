@@ -1,0 +1,215 @@
+/* =================================
+   CAFÉ ETHEREAL - SIGNUP PAGE
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --latte-card: #f3e6d3;
+    --latte-input: #fbf5ec;
+    --espresso: #4a3222;
+    --mocha: #6b4a35;
+    --mocha-dark: #4d3526;
+    --caramel: #a87950;
+    --muted: #7a6455;
+    --line: rgba(107, 74, 53, 0.22);
+}
+
+/* ---------- PAGE (plain soft brown) ---------- */
+
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background: linear-gradient(160deg, #e0c9ab 0%, #d3b794 100%);
+    font-family: 'DM Sans', var(--body-font, Arial, sans-serif);
+}
+
+/* ---------- CARD (lighter brown + doodles) ---------- */
+
+.login-container {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 480px;
+    padding: 48px 44px;
+    overflow: hidden;
+    background-color: var(--latte-card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgba(74, 50, 34, 0.18);
+}
+
+/* grayscale + bright + contrast removes the paper; multiply keeps only doodles */
+.login-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('../images/coffee-doodles.jpg') center / cover no-repeat;
+    filter: grayscale(1) brightness(1.7) contrast(2.6);
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.login-header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.login-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--caramel);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.login-header h1 {
+    margin: 0 0 14px;
+    color: var(--espresso);
+    font-family: 'Playfair Display', var(--heading-font, Georgia, serif);
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.login-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ---------- FORM ---------- */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--espresso);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    background: var(--latte-input);
+    color: var(--espresso);
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.form-group input::placeholder {
+    color: #a99887;
+}
+
+.form-group input:focus {
+    border-color: var(--caramel);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(168, 121, 80, 0.18);
+}
+
+/* ---------- BUTTONS ---------- */
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: var(--mocha);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.login-button:hover {
+    background: var(--mocha-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(77, 53, 38, 0.25);
+}
+
+.signup-link {
+    margin-top: 26px;
+    text-align: center;
+}
+
+.signup-link p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.signup-button {
+    display: block;
+    padding: 13px 28px;
+    border: 1px solid var(--mocha);
+    border-radius: 10px;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--mocha);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+}
+
+.signup-button:hover {
+    background: var(--mocha);
+    color: #fff;
+}
+
+/* ---------- MESSAGES ---------- */
+
+.error-message {
+    display: block;
+    min-height: 16px;
+    margin-top: 6px;
+    color: #b03a2e;
+    font-size: 12px;
+}
+
+.success-message {
+    margin: 18px 0 0;
+    color: #3f6b44;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 500px) {
+    .login-section {
+        padding: 35px 15px;
+    }
+
+    .login-container {
+        padding: 36px 22px;
+    }
+
+    .login-header h1 {
+        font-size: 28px;
+    }
+
+    .login-description {
+        font-size: 14px;
+    }
+}   
