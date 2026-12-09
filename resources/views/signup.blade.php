@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Sign Up | Café Ethereal')
@@ -14,63 +15,98 @@
 
         <header class="login-header">
             <span class="login-eyebrow">Join our community</span>
+
             <h1>Create Your Account</h1>
+
             <p class="login-description">
                 Join Café Ethereal and be part of our cozy coffee community.
             </p>
         </header>
 
-        <form id="signupForm" class="login-form" novalidate>
+        {{-- Display Laravel validation errors --}}
+        @if ($errors->any())
+            <div class="error-message">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
+
+        {{-- Registration Form --}}
+        <form
+            id="signupForm"
+            class="login-form"
+            action="{{ route('signup.store') }}"
+            method="POST"
+            novalidate
+        >
+            @csrf
 
             <div class="form-group">
                 <label for="name">Full Name</label>
+
                 <input
                     type="text"
                     id="name"
                     name="name"
                     placeholder="Enter your full name"
+                    value="{{ old('name') }}"
                     autocomplete="name"
+                    required
                 >
-                <small id="nameError" class="error-message"></small>
+
+                <small class="error-message"></small>
             </div>
 
             <div class="form-group">
                 <label for="email">Email Address</label>
+
                 <input
                     type="email"
                     id="email"
                     name="email"
                     placeholder="Enter your email"
+                    value="{{ old('email') }}"
                     autocomplete="email"
+                    required
                 >
-                <small id="emailError" class="error-message"></small>
+
+                <small class="error-message"></small>
             </div>
 
             <div class="form-group">
                 <label for="password">Password</label>
+
                 <input
                     type="password"
                     id="password"
                     name="password"
                     placeholder="Create a password"
                     autocomplete="new-password"
+                    required
                 >
-                <small id="passwordError" class="error-message"></small>
+
+                <small class="error-message"></small>
             </div>
 
             <div class="form-group">
                 <label for="confirmPassword">Confirm Password</label>
+
                 <input
                     type="password"
                     id="confirmPassword"
-                    name="confirmPassword"
+                    name="password_confirmation"
                     placeholder="Confirm your password"
                     autocomplete="new-password"
+                    required
                 >
-                <small id="confirmPasswordError" class="error-message"></small>
+
+                <small class="error-message"></small>
             </div>
 
-            <button type="submit" class="login-button">Create Account</button>
+            <button type="submit" class="login-button">
+                Create Account
+            </button>
 
             <p id="signupMessage" class="success-message"></p>
 
@@ -78,7 +114,10 @@
 
         <div class="signup-link">
             <p>Already have an account?</p>
-            <a href="{{ route('login') }}" class="signup-button">Log In</a>
+
+            <a href="{{ route('login') }}" class="signup-button">
+                Log In
+            </a>
         </div>
 
     </div>
@@ -86,7 +125,3 @@
 </section>
 
 @endsection
-
-@push('scripts')
-    <script src="{{ asset('js/signup.js') }}" defer></script>
-@endpush
