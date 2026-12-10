@@ -1,83 +1,143 @@
-:root {
-    --product-bg: #f7f3ec;
-    --product-cream: #fffdf8;
-    --product-beige: #e8dccb;
-    --product-brown: #49352e;
-    --product-caramel: #a37b62;
-    --product-text: #65564c;
+body {
+    background: #f4f1ec;
+    font-family: Georgia, serif;
+    color: #2b2b2b;
+    padding-bottom: 80px;
 }
 
 .product-items {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5vw;
-    justify-items: center;
-    padding: 2rem;
-    background-color: var(--product-bg);
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.product-items > div {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    padding-bottom: 60px;
 }
 
 .product-items img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 180px;
     object-fit: cover;
-    border-radius: 8px;
-    border: 2px solid var(--product-beige);
+    display: block;
     cursor: pointer;
-    transition: transform 0.25s ease;
-}
-
-.product-items img:hover {
-    transform: scale(1.03);
+    transition: transform 0.3s;
 }
 
 .product-items img.active {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100vw;
-    max-height: 100vh;
-    aspect-ratio: auto;
-    object-fit: contain;
-    border: none;
-    z-index: 1000;
-    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.75);
-    background-color: rgba(0, 0, 0, 0.75);
+    transform: scale(1.08);
 }
 
+.product-items h3 {
+    color: #6b4226;
+    margin: 14px 16px 4px;
+}
 
-.product-items h1{
-    position: relative;
-    font-size: 1fr;
-    color: var(--product-cream);
-    margin: 1% 37% 0 37%;
+.product-items p {
+    margin: 0 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+.product-items h1 {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    border-radius: 50%;
+    background: #6b4226;
+    color: white;
+    font-size: 1.4rem;
     text-align: center;
-    background-color: var(--product-caramel);
-    border-radius: 11%;
+    line-height: 36px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* "-" button and quantity (hidden until the item is chosen) */
+.product-items .minus,
+.product-items .qty {
+    display: none;
+    position: absolute;
+    bottom: 12px;
+    height: 36px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    user-select: none;
+}
+
+.product-items .qty {
+    right: 56px;
+    width: 30px;
+    line-height: 36px;
+}
+
+.product-items .minus {
+    right: 90px;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #6b4226;
+    border-radius: 50%;
+    line-height: 30px;
+    color: #6b4226;
+    font-size: 1.3rem;
     cursor: pointer;
 }
 
-.product-items h1:hover{
-    transform: translateY(-3px);
-    background-color: var(--product-brown);
+.product-items .selected .minus,
+.product-items .selected .qty {
+    display: block;
 }
 
-/* Tablet */
-@media (max-width: 900px) {
-    .product-items {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 3vw;
-    }
+.product-items > .selected {
+    outline: 2px solid #6b4226;
 }
 
-/* Mobile */
-@media (max-width: 600px) {
+/* bottom bar */
+.order-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #6b4226;
+    color: white;
+    padding: 14px 24px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+.order-bar p {
+    margin: 0;
+}
+
+.order-bar button {
+    background: #f5b82e;
+    color: #2b2b2b;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
     .product-items {
         grid-template-columns: 1fr;
-        gap: 4vw;
-    }
-
-    .product-items img.active {
-        width: 90vw;
     }
 }
