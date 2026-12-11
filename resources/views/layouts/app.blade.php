@@ -19,6 +19,62 @@
 
     <!-- Individual Page Styles -->
     @stack('styles')
+
+    <!-- Navigation Cart Styles -->
+    <style>
+        .nav-cart-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-left: 10px;
+            padding: 9px 13px;
+            border: 1px solid rgba(73, 53, 46, 0.2);
+            border-radius: 30px;
+            color: var(--espresso, #49352E);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cart-link:hover {
+            background: var(--espresso, #49352E);
+            color: #fff;
+        }
+
+        .nav-cart-icon {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .nav-cart-count {
+            min-width: 19px;
+            height: 19px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            border-radius: 50%;
+            background: #a66b3f;
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .nav-cart-link:hover .nav-cart-count {
+            background: white;
+            color: var(--espresso, #49352E);
+        }
+
+        @media (max-width: 600px) {
+            .nav-cart-link {
+                margin-left: 0;
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -36,6 +92,16 @@
                 <a href="{{ url('/product') }}">Product</a>
                 <a href="{{ url('/about') }}">About</a>
                 <a href="{{ url('/contact') }}">Contact</a>
+
+                <!-- CART ICON: DIRECTLY OPENS CHECKOUT -->
+                <a href="{{ url('/checkout') }}"
+                   class="nav-cart-link"
+                   aria-label="Open checkout and view shopping cart">
+
+                    <span class="nav-cart-icon" aria-hidden="true">🛒</span>
+                    <span class="nav-cart-count" id="cart-count">0</span>
+
+                </a>
             </div>
 
         </nav>
@@ -68,6 +134,55 @@
 
         </div>
     </footer>
+
+    <!-- Navigation Cart Counter -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const cartCountElement = document.getElementById('cart-count');
+
+            function updateNavigationCart() {
+
+                if (!cartCountElement) return;
+
+                let cart = [];
+
+                try {
+                    cart = JSON.parse(
+                        localStorage.getItem('cafeEtherealCart')
+                    ) || [];
+
+                    if (!Array.isArray(cart)) {
+                        cart = [];
+                    }
+
+                } catch (error) {
+                    cart = [];
+                }
+
+                const totalItems = cart.reduce(function (total, item) {
+                    return total + (Number(item.quantity) || 0);
+                }, 0);
+
+                cartCountElement.textContent = totalItems;
+            }
+
+            // Initial cart count
+            updateNavigationCart();
+
+            // Update when cart changes in the current page
+            window.addEventListener('cartUpdated', updateNavigationCart);
+
+            // Update when local storage changes in another tab
+            window.addEventListener('storage', updateNavigationCart);
+
+            // Keep the count updated when returning to the page
+            window.addEventListener('focus', updateNavigationCart);
+
+            window.addEventListener('pageshow', updateNavigationCart);
+
+        });
+    </script>
 
     <!-- Individual Page Scripts -->
     @stack('scripts')

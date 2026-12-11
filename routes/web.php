@@ -20,3 +20,7 @@ Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
+// CHECKOUT PAGE
+Route::get('/checkout', function () {
+    return view('checkout');
+})->name('checkout');

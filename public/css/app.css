@@ -190,3 +190,34 @@ main {
         font-size: 23px;
     }
 }
+
+/* Shopping Cart Navigation */
+.cart-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #49352d;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.cart-link:hover {
+    color: #a98269;
+}
+
+.cart-count {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: #6b4226;
+    color: white;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
