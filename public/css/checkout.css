@@ -392,7 +392,7 @@
     background: white;
 }
 
-.payment-icon {
+.payment-icon img {
     flex: 0 0 30px;
     width: 30px;
     height: 30px;
@@ -400,26 +400,12 @@
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    background: var(--checkout-beige);
-    color: var(--checkout-brown);
-    font-size: 19px;
-    font-weight: 800;
 }
 
 .card-icon {
     font-size: 21px;
 }
 
-.gcash-icon {
-    background: #e8efff;
-    color: #1764ce;
-    font-size: 21px;
-}
-
-.cash-icon {
-    background: #f4e4d2;
-    color: #96511f;
-}
 
 .payment-option-text {
     display: flex;

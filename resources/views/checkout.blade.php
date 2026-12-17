@@ -160,7 +160,7 @@
                                     value="gcash"
                                 >
                                 <span class="payment-radio"></span>
-                                <span class="payment-icon gcash-icon" aria-hidden="true">G</span>
+                                <span class="payment-icon gcash-icon" aria-hidden="true"><img src="{{ asset('images/gcash icon.jpg') }}" alt="gcash icon"></a></span>
                                 <span class="payment-option-text">
                                     <strong>GCash</strong>
                                     <small>Pay via GCash app</small>
