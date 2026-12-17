@@ -1,0 +1,342 @@
+/* =================================
+   CAFÉ ETHEREAL - LOGIN PAGE
+   Simple split-screen card layout
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --latte-bg: #dcc4a6;
+    --latte-card: #f3e6d3;
+    --latte-input: #fbf5ec;
+    --espresso: #4a3222;
+    --mocha: #6b4a35;
+    --mocha-dark: #4d3526;
+    --caramel: #a87950;
+    --muted: #7a6455;
+    --line: rgba(107, 74, 53, 0.22);
+}
+
+/* ---------- PAGE ---------- */
+
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 24px;
+    background: var(--latte-bg);
+    font-family: 'DM Sans', var(--body-font, Arial, sans-serif);
+}
+
+/* ---------- CARD ---------- */
+
+.login-container {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    min-height: 600px;
+    overflow: hidden;
+    background: var(--latte-card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(74, 50, 34, 0.25);
+}
+
+/* ---------- LEFT: PHOTO ---------- */
+
+.login-visual {
+    position: relative;
+    flex: 0 0 48%;
+    max-width: 48%;
+    overflow: hidden;
+}
+
+/* logo, top left */
+.login-logo {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    z-index: 2;
+    width: 92px;
+    height: 92px;
+}
+
+.logo-blob { fill: var(--espresso); }
+
+.logo-ring {
+    fill: none;
+    stroke: var(--latte-card);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 4;
+    opacity: .7;
+}
+
+.logo-top {
+    fill: var(--latte-card);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.logo-bottom {
+    fill: var(--caramel);
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* brown frame behind the photo (touches left and bottom edges of the card) */
+.photo-frame {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 90%;
+    height: 74%;
+    background: var(--caramel);
+    border-radius: 38% 62% 48% 0 / 30% 42% 58% 0;
+}
+
+/* photo sits inside the frame, leaving a brown border on top and right */
+.login-photo {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: block;
+    width: calc(100% - 22px);
+    height: calc(100% - 22px);
+    object-fit: cover;
+    object-position: center;
+    border-radius: 36% 60% 46% 0 / 28% 40% 56% 0;
+}
+
+/* ---------- RIGHT: FORM ---------- */
+
+.login-panel {
+    flex: 0 0 52%;
+    max-width: 52%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px;
+    box-sizing: border-box;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* ---------- HEADER ---------- */
+
+.login-header {
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    margin: 0 0 14px;
+    color: var(--espresso);
+    font-family: 'Playfair Display', var(--heading-font, Georgia, serif);
+    font-size: 40px;
+    line-height: 1.15;
+}
+
+.login-description {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ---------- FORM ---------- */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--espresso);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    background: var(--latte-input);
+    color: var(--espresso);
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+}
+
+.form-group input::placeholder {
+    color: #a99887;
+}
+
+.form-group input:focus {
+    border-color: var(--caramel);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(168, 121, 80, 0.2);
+}
+
+/* ---------- PASSWORD ---------- */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 80px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 6px 10px;
+    border: none;
+    background: transparent;
+    color: var(--caramel);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .3s;
+}
+
+.toggle-password:hover {
+    color: var(--mocha-dark);
+}
+
+/* ---------- BUTTONS ---------- */
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: var(--mocha);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .3s, transform .2s;
+}
+
+.login-button:hover {
+    background: var(--mocha-dark);
+    transform: translateY(-2px);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.signup-link {
+    margin-top: 26px;
+    text-align: center;
+}
+
+.signup-link p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.signup-button {
+    display: block;
+    padding: 13px 28px;
+    border: 1px solid var(--mocha);
+    border-radius: 10px;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--mocha);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s, color .25s;
+}
+
+.signup-button:hover {
+    background: var(--mocha);
+    color: #fff;
+}
+
+/* ---------- MESSAGES ---------- */
+
+.error-message {
+    display: block;
+    min-height: 16px;
+    margin-top: 6px;
+    color: #b03a2e;
+    font-size: 12px;
+}
+
+.success-message {
+    margin: 18px 0 0;
+    color: #3f6b44;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 820px) {
+    .login-section {
+        padding: 28px 14px;
+        align-items: flex-start;
+    }
+
+    .login-container {
+        flex-direction: column;
+        max-width: 520px;
+        min-height: 0;
+    }
+
+    .login-visual {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+        height: 320px;
+    }
+
+    .login-logo {
+        top: 16px;
+        left: 18px;
+        width: 70px;
+        height: 70px;
+    }
+
+    .photo-frame {
+        width: 92%;
+        height: 76%;
+    }
+
+    .login-panel {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+        padding: 32px 24px;
+    }
+
+    .login-header h1 {
+        font-size: 32px;
+    }
+
+    .login-description {
+        font-size: 14px;
+    }
+}
