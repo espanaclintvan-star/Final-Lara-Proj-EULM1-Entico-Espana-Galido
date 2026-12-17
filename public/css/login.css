@@ -1,6 +1,6 @@
 /* =================================
    CAFÉ ETHEREAL - LOGIN PAGE
-   Split-screen card layout
+   Simple split-screen card layout
 ================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
@@ -15,82 +15,35 @@
     --caramel: #a87950;
     --muted: #7a6455;
     --line: rgba(107, 74, 53, 0.22);
-    --ease: cubic-bezier(.22, .8, .24, 1);
 }
 
-/* ---------- PAGE + SPLIT BACKDROP ---------- */
+/* ---------- PAGE ---------- */
 
 .login-section {
-    position: relative;
-    isolation: isolate;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 60px 24px;
-    overflow: hidden;
     background: var(--latte-bg);
     font-family: 'DM Sans', var(--body-font, Arial, sans-serif);
-}
-
-.login-backdrop {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    pointer-events: none;
-}
-
-.backdrop-left,
-.backdrop-right {
-    position: relative;
-    flex: 1;
-    overflow: hidden;
-}
-
-.backdrop-left {
-    background: linear-gradient(165deg, var(--caramel) 0%, var(--mocha) 100%);
-}
-
-.backdrop-right {
-    background: linear-gradient(200deg, var(--latte-input) 0%, var(--latte-bg) 100%);
-}
-
-.backdrop-doodles {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-
-.doodle-stroke {
-    color: var(--latte-card);
-    opacity: .28;
-}
-
-.doodle-stroke-soft {
-    color: var(--caramel);
-    opacity: .35;
 }
 
 /* ---------- CARD ---------- */
 
 .login-container {
-    position: relative;
-    isolation: isolate;
     display: flex;
     width: 100%;
-    max-width: 1020px;
-    min-height: 640px;
+    max-width: 1000px;
+    min-height: 600px;
     overflow: hidden;
-    background-color: var(--latte-card);
+    background: var(--latte-card);
     border: 1px solid var(--line);
-    border-radius: 24px;
-    box-shadow: 0 30px 70px rgba(74, 50, 34, 0.28), 0 8px 20px rgba(74, 50, 34, 0.12);
-    animation: ce-card-in .9s var(--ease) both;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(74, 50, 34, 0.25);
 }
 
-/* ---------- LEFT VISUAL COLUMN (48%) ---------- */
+/* ---------- LEFT: PHOTO ---------- */
 
 .login-visual {
     position: relative;
@@ -99,22 +52,27 @@
     overflow: hidden;
 }
 
-.login-badge {
+/* logo, top left */
+.login-logo {
     position: absolute;
-    top: 26px;
+    top: 24px;
     left: 28px;
-    z-index: 5;
+    z-index: 2;
     width: 92px;
     height: 92px;
-    filter: drop-shadow(0 6px 10px rgba(74, 50, 34, .25));
-    animation: ce-slide-right .8s .45s var(--ease) both;
 }
 
-.badge-blob { fill: var(--espresso); }
-.badge-drop { fill: var(--espresso); }
-.badge-ring { fill: none; stroke: var(--latte-card); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: .7; }
+.logo-blob { fill: var(--espresso); }
 
-.badge-text-top {
+.logo-ring {
+    fill: none;
+    stroke: var(--latte-card);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 4;
+    opacity: .7;
+}
+
+.logo-top {
     fill: var(--latte-card);
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 28px;
@@ -122,7 +80,7 @@
     font-style: italic;
 }
 
-.badge-text-bottom {
+.logo-bottom {
     fill: var(--caramel);
     font-family: 'DM Sans', Arial, sans-serif;
     font-size: 9px;
@@ -130,122 +88,51 @@
     letter-spacing: 3px;
 }
 
-/* botanicals */
-
-.botanical {
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-    overflow: visible;
-    transform-origin: bottom center;
-}
-
-.botanical-branch {
-    top: 6%;
-    right: -2%;
-    width: 46%;
-    animation: ce-fade-in 1s .9s both;
-}
-
-.botanical-beans {
-    top: 38%;
-    right: 2%;
-    width: 22%;
-    animation: ce-fade-in 1s 1.1s both;
-}
-
-.botanical-stroke { stroke: var(--caramel); color: var(--caramel); }
-.botanical-stroke path { stroke: var(--caramel); }
-.botanical-bean { color: var(--mocha); }
-
-.botanical-beans .botanical-stroke { color: var(--mocha); }
-
-/* arched photo frame */
-
-.arch-frame {
+/* brown frame behind the photo (touches left and bottom edges of the card) */
+.photo-frame {
     position: absolute;
     left: 0;
     bottom: 0;
-    z-index: 3;
-    width: 88%;
-    height: 68%;
-    padding: 14px 14px 0 0;
-    background: linear-gradient(145deg, var(--mocha) 0%, var(--caramel) 100%);
-    border-top-right-radius: 72% 62%;
-    border-top-left-radius: 14% 10%;
+    width: 90%;
+    height: 74%;
+    background: var(--caramel);
+    border-radius: 38% 62% 48% 0 / 30% 42% 58% 0;
 }
 
-.arch-photo-wrap {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-top-right-radius: 72% 62%;
-    border-top-left-radius: 12% 9%;
-    background: var(--espresso);
-}
-
-.arch-photo {
+/* photo sits inside the frame, leaving a brown border on top and right */
+.login-photo {
+    position: absolute;
+    left: 0;
+    bottom: 0;
     display: block;
-    width: 100%;
-    height: 100%;
+    width: calc(100% - 22px);
+    height: calc(100% - 22px);
     object-fit: cover;
     object-position: center;
+    border-radius: 36% 60% 46% 0 / 28% 40% 56% 0;
 }
 
-/* ---------- RIGHT FORM COLUMN (52%) ---------- */
+/* ---------- RIGHT: FORM ---------- */
 
 .login-panel {
-    position: relative;
     flex: 0 0 52%;
     max-width: 52%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 64px 56px 110px;
+    padding: 56px;
     box-sizing: border-box;
 }
 
 .login-content {
-    position: relative;
-    z-index: 2;
     width: 100%;
     max-width: 400px;
-}
-
-.login-wave {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
-    width: 78%;
-    height: 150px;
-    pointer-events: none;
-}
-
-.wave-main {
-    fill: none;
-    stroke: var(--caramel);
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-dasharray: 900;
-    stroke-dashoffset: 900;
-    animation: ce-draw 2.2s 1s var(--ease) forwards;
-}
-
-.wave-soft {
-    fill: none;
-    stroke: var(--caramel);
-    stroke-width: 1.2;
-    opacity: .4;
-    stroke-linecap: round;
 }
 
 /* ---------- HEADER ---------- */
 
 .login-header {
     margin-bottom: 30px;
-    text-align: left;
 }
 
 .login-header h1 {
@@ -275,11 +162,6 @@
     color: var(--espresso);
     font-size: 14px;
     font-weight: 600;
-    transition: color .25s;
-}
-
-.form-group:focus-within label {
-    color: var(--caramel);
 }
 
 .form-group input {
@@ -293,8 +175,7 @@
     font-family: inherit;
     font-size: 15px;
     box-sizing: border-box;
-    box-shadow: 0 0 0 0 rgba(168, 121, 80, 0);
-    transition: border-color .3s, box-shadow .35s var(--ease), background .3s;
+    transition: border-color .3s, box-shadow .3s, background .3s;
 }
 
 .form-group input::placeholder {
@@ -320,75 +201,26 @@
 .toggle-password {
     position: absolute;
     top: 50%;
-    right: 10px;
-    z-index: 1;
+    right: 12px;
     transform: translateY(-50%);
-    padding: 6px 12px;
+    padding: 6px 10px;
     border: none;
-    border-radius: 999px;
     background: transparent;
     color: var(--caramel);
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    isolation: isolate;
     transition: color .3s;
 }
 
-/* pill that grows in behind the label */
-.toggle-password::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 999px;
-    background: rgba(168, 121, 80, .16);
-    transform: scale(.6);
-    opacity: 0;
-    transition: transform .3s var(--ease), opacity .3s;
-}
-
-/* animated underline */
-.toggle-password::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 3px;
-    width: calc(100% - 24px);
-    height: 2px;
-    border-radius: 2px;
-    background: var(--mocha);
-    transform: translateX(-50%) scaleX(0);
-    transition: transform .3s var(--ease);
-}
-
-.toggle-password:hover,
-.toggle-password:focus-visible {
+.toggle-password:hover {
     color: var(--mocha-dark);
-    outline: none;
-}
-
-.toggle-password:hover::before,
-.toggle-password:focus-visible::before {
-    transform: scale(1);
-    opacity: 1;
-}
-
-.toggle-password:hover::after,
-.toggle-password:focus-visible::after {
-    transform: translateX(-50%) scaleX(1);
-}
-
-.toggle-password:active {
-    transform: translateY(-50%) scale(.94);
 }
 
 /* ---------- BUTTONS ---------- */
 
 .login-button {
-    position: relative;
-    overflow: hidden;
     width: 100%;
     padding: 15px;
     margin-top: 8px;
@@ -400,41 +232,16 @@
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    transition: background .3s, transform .2s var(--ease), box-shadow .3s;
-}
-
-/* warm sheen sweep */
-.login-button::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -80%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(105deg, transparent 0%, rgba(255, 224, 178, .45) 50%, transparent 100%);
-    transform: skewX(-20deg);
-    transition: left .7s var(--ease);
-    pointer-events: none;
+    transition: background .3s, transform .2s;
 }
 
 .login-button:hover {
     background: var(--mocha-dark);
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(77, 53, 38, .3);
-}
-
-.login-button:hover::after {
-    left: 130%;
 }
 
 .login-button:active {
-    transform: translateY(1px) scale(.98);
-    box-shadow: 0 3px 8px rgba(77, 53, 38, .25);
-}
-
-.login-button:focus-visible {
-    outline: 3px solid rgba(168, 121, 80, .45);
-    outline-offset: 3px;
+    transform: translateY(0);
 }
 
 .signup-link {
@@ -459,16 +266,12 @@
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
-    transition: background .25s, color .25s, transform .2s var(--ease);
+    transition: background .25s, color .25s;
 }
 
 .signup-button:hover {
     background: var(--mocha);
     color: #fff;
-}
-
-.signup-button:active {
-    transform: scale(.98);
 }
 
 /* ---------- MESSAGES ---------- */
@@ -489,50 +292,6 @@
     text-align: center;
 }
 
-/* ---------- ENTRANCE STAGGER ---------- */
-
-.anim {
-    animation: ce-fade-up .8s var(--ease) both;
-    animation-delay: calc(.55s + var(--i, 0) * .11s);
-}
-
-/* ---------- AMBIENT MOTION ---------- */
-
-.sway   { animation: ce-fade-in 1s .9s both; }
-.float  { animation: ce-fade-in 1s 1.1s both; }
-.sway-slow { animation: ce-sway-soft 14s ease-in-out infinite alternate; }
-
-/* ---------- KEYFRAMES ---------- */
-
-@keyframes ce-card-in {
-    from { opacity: 0; transform: translateY(28px) scale(.96); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes ce-fade-up {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes ce-slide-right {
-    from { opacity: 0; transform: translateX(-28px) rotate(-8deg); }
-    to   { opacity: 1; transform: translateX(0) rotate(0); }
-}
-
-@keyframes ce-fade-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-@keyframes ce-sway-soft {
-    from { transform: translate(0, 0) scale(1.02); }
-    to   { transform: translate(-10px, 8px) scale(1.05); }
-}
-
-@keyframes ce-draw {
-    to { stroke-dashoffset: 0; }
-}
-
 /* ---------- RESPONSIVE ---------- */
 
 @media (max-width: 820px) {
@@ -541,80 +300,43 @@
         align-items: flex-start;
     }
 
-    .login-backdrop {
-        flex-direction: column;
-    }
-
-    .backdrop-left  { flex: 0 0 38%; }
-    .backdrop-right { flex: 1; }
-
     .login-container {
         flex-direction: column;
         max-width: 520px;
         min-height: 0;
-        border-radius: 22px;
     }
 
     .login-visual {
         flex: none;
         max-width: 100%;
         width: 100%;
-        height: 230px;
+        height: 320px;
     }
 
-    .login-badge {
+    .login-logo {
         top: 16px;
         left: 18px;
         width: 70px;
         height: 70px;
     }
 
-    .arch-frame {
-        width: 86%;
-        height: 78%;
-        padding: 10px 10px 0 0;
+    .photo-frame {
+        width: 92%;
+        height: 76%;
     }
-
-    .botanical-branch { top: 4%; right: 2%; width: 30%; }
-    .botanical-beans  { display: none; }
 
     .login-panel {
         flex: none;
         max-width: 100%;
         width: 100%;
-        padding: 32px 24px 90px;
+        padding: 32px 24px;
     }
 
-    .login-content { max-width: 100%; }
-
-    .login-header h1 { font-size: 32px; }
-    .login-description { font-size: 14px; }
-
-    .login-wave {
-        width: 100%;
-        height: 90px;
-    }
-}
-
-@media (max-width: 400px) {
-    .login-visual { height: 200px; }
-    .login-panel { padding: 28px 18px 80px; }
-}
-
-/* ---------- REDUCED MOTION ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-    .login-container,
-    .login-badge,
-    .anim,
-    .botanical,
-    .sway,
-    .float,
-    .sway-slow,
-    .wave-main {
-        animation: none !important;
-        opacity: 1;
+    .login-header h1 {
+        font-size: 32px;
     }
 
-    .wave-main { stroke-dashoffset: 0; }
+    .login-description {
+        font-size: 14px;
+    }
 }
