@@ -12,6 +12,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Shared Stylesheet -->
@@ -20,7 +21,7 @@
     <!-- Individual Page Styles -->
     @stack('styles')
 
-    <!-- Navigation Cart Styles -->
+    <!-- Navigation Styles -->
     <style>
         .nav-cart-link {
             display: inline-flex;
@@ -67,11 +68,71 @@
             color: var(--espresso, #49352E);
         }
 
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+            margin-left: 12px;
+        }
+
+        .profile-icon-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            list-style: none;
+            color: var(--espresso, #49352E);
+        }
+
+        .profile-icon-button::-webkit-details-marker {
+            display: none;
+        }
+
+        .profile-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 1000;
+            min-width: 150px;
+            padding: 8px;
+            background: #FFFCF7;
+            border: 1px solid rgba(73, 53, 46, 0.15);
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .profile-menu a,
+        .profile-menu button {
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--espresso, #49352E);
+            text-align: left;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .profile-menu a:hover,
+        .profile-menu button:hover {
+            background: #F5EFE6;
+        }
+
         @media (max-width: 600px) {
             .nav-cart-link {
                 margin-left: 0;
                 padding: 8px 10px;
                 font-size: 11px;
+            }
+
+            .profile-dropdown {
+                margin-left: 4px;
             }
         }
     </style>
@@ -92,25 +153,33 @@
             <div class="nav-links">
 
                 <a href="{{ url('/') }}">Home</a>
+
                 <a href="{{ url('/product') }}">Product</a>
+
                 <a href="{{ url('/about') }}">About</a>
+
                 <a href="{{ url('/contact') }}">Contact</a>
 
-<<<<<<< HEAD
-                <!-- CART ICON: DIRECTLY OPENS CHECKOUT -->
-                <a href="{{ url('/checkout') }}"
-                   class="nav-cart-link"
-                   aria-label="Open checkout and view shopping cart">
-
+                <!-- Shopping Cart: Opens Checkout -->
+                <a
+                    href="{{ route('checkout') }}"
+                    class="nav-cart-link"
+                    aria-label="Open shopping cart and checkout"
+                    title="View Cart"
+                >
                     <span class="nav-cart-icon" aria-hidden="true">🛒</span>
-                    <span class="nav-cart-count" id="cart-count">0</span>
 
+                    <span class="nav-cart-count" id="cart-count">0</span>
                 </a>
-=======
+
                 <!-- Profile Icon Dropdown -->
                 <details class="profile-dropdown">
 
-                    <summary class="profile-icon-button" aria-label="Account menu" title="Account">
+                    <summary
+                        class="profile-icon-button"
+                        aria-label="Account menu"
+                        title="Account"
+                    >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="23"
@@ -150,7 +219,6 @@
 
                 </details>
 
->>>>>>> origin/main
             </div>
 
         </nav>
@@ -192,14 +260,16 @@
 
             function updateNavigationCart() {
 
-                if (!cartCountElement) return;
+                if (!cartCountElement) {
+                    return;
+                }
 
                 let cart = [];
 
                 try {
                     cart = JSON.parse(
-                        localStorage.getItem('cafeEtherealCart')
-                    ) || [];
+                        localStorage.getItem('cafeEtherealCart') || '[]'
+                    );
 
                     if (!Array.isArray(cart)) {
                         cart = [];
@@ -210,7 +280,7 @@
                 }
 
                 const totalItems = cart.reduce(function (total, item) {
-                    return total + (Number(item.quantity) || 0);
+                    return total + Math.max(0, Number(item.quantity) || 0);
                 }, 0);
 
                 cartCountElement.textContent = totalItems;
@@ -219,13 +289,13 @@
             // Initial cart count
             updateNavigationCart();
 
-            // Update when cart changes in the current page
+            // Update when cart changes on the current page
             window.addEventListener('cartUpdated', updateNavigationCart);
 
-            // Update when local storage changes in another tab
+            // Update when localStorage changes in another tab
             window.addEventListener('storage', updateNavigationCart);
 
-            // Keep the count updated when returning to the page
+            // Refresh count when returning to the page
             window.addEventListener('focus', updateNavigationCart);
 
             window.addEventListener('pageshow', updateNavigationCart);
