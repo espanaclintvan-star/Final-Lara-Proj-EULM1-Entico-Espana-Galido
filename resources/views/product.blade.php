@@ -12,11 +12,13 @@
 
 @section('content')
 
-    <div class="title_page">
-        <p>CAFE ETHREAL ∙ PRODUCTS</p>
-        <span class="tp1">CHOOSE </span>
-        <span class="tp2">YOUR ORDER HERE!</span>
-    </div>
+<div class="checkout-heading">
+            <div class="checkout-heading-content">
+                <span class="section-label">CAFÉ ETHEREAL · PRODUCTS</span>
+                <h1>Choose Your Order! </h1>
+            </div>
+
+</div>
 
     <!-- PRODUCT LIST -->
     <section class="product-items">

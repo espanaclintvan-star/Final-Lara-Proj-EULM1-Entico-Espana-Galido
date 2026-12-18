@@ -1,28 +1,43 @@
 /* Product menu page */
 body {
     background: #f7f3ee;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     color: #30251f;
     padding-bottom: 90px;
 }
-.title_page{
-    margin-left: 20px;
+.checkout-heading {
+    max-width: 1400px;
+    margin: 32px auto 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
 }
-.title_page p{
-    font-size: .8rem;
+
+.checkout-heading-content {
+    max-width: 760px;
 }
-.tp1{
-    font-size: 3rem;
-    font-style: italic;
-    color:#30251f;
-    font-weight: bolder;
+
+.section-label {
+    display: inline-block;
+    color:#a66b3f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.5;
 }
-.tp2{
-    font-size: 3rem;
-    font-style: italic;
-    color: #a87945;
-    font-weight: bolder;
+
+.checkout-heading h1 {
+    margin: 9px 0 10px;
+    color:#351d13;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(36px, 4.5vw, 54px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -1.3px;
 }
+
+
 .product-items {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -41,7 +56,9 @@ body {
     overflow: hidden;
     box-shadow: 0 2px 7px rgba(62, 39, 25, 0.08);
     padding-bottom: 0;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .product-items > div:hover {
@@ -85,7 +102,7 @@ body {
 .product-items .rating {
     flex: 0 0 auto;
     color: #c89b45;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 0.72rem;
     letter-spacing: 1px;
     white-space: nowrap;
@@ -95,7 +112,7 @@ body {
     min-height: 36px;
     margin: 0 0 9px;
     color: #82766e;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 0.76rem;
     font-weight: normal;
     line-height: 1.4;
@@ -107,7 +124,7 @@ body {
     bottom: 12px;
     margin: 0;
     color: #30251f;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 1rem;
     font-weight: bold;
 }
@@ -127,7 +144,7 @@ body {
     border-radius: 18px;
     background: #68432f;
     color: white;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-size: 0;
     font-weight: bold;
     line-height: 1;
@@ -153,7 +170,7 @@ body {
     bottom: 10px;
     height: 34px;
     text-align: center;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-weight: bold;
     user-select: none;
 }
@@ -202,7 +219,7 @@ body {
     align-items: center;
     gap: 16px;
     padding: 13px 26px;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-weight: bold;
 }
 
