@@ -11,7 +11,15 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return view('home');
+<<<<<<< HEAD
+})->name('home');
+
+Route::get('/product', function () {
+    return view('product');
+})->name('product');
+=======
 })->middleware('auth')->name('home');
+>>>>>>> origin/main
 
 // Public pages
 Route::get('/about', function () {
@@ -22,6 +30,12 @@ Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
+<<<<<<< HEAD
+// CHECKOUT PAGE
+Route::get('/checkout', function () {
+    return view('checkout');
+})->name('checkout');
+=======
 // Login page
 Route::get('/login', function () {
     return view('login');
@@ -44,3 +58,4 @@ Route::post('/signup', [AuthController::class, 'register'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+>>>>>>> origin/main
