@@ -4,10 +4,19 @@
 @section('title', 'Products | Café Ethereal')
 
 @push('styles')
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/product.css') }}">
 @endpush
 
 @section('content')
+
+    <div class="title_page">
+        <p>CAFE ETHREAL ∙ PRODUCTS</p>
+        <span class="tp1">CHOOSE </span>
+        <span class="tp2">YOUR ORDER HERE!</span>
+    </div>
 
     <!-- PRODUCT LIST -->
     <section class="product-items">
@@ -406,15 +415,6 @@
 
     <!-- ORDER BAR -->
     <section class="order-bar">
-
-        <p>
-            Items:
-            <span id="total-items">0</span>
-        </p>
-
-        <p>
-            Total: ₱<span id="total-price">0</span>
-        </p>
 
         <button type="button" id="pay-btn">
             Pay Here

@@ -1,11 +1,28 @@
 /* Product menu page */
 body {
     background: #f7f3ee;
-    font-family: Georgia, serif;
+    font-family: 'DM Sans', sans-serif;
     color: #30251f;
     padding-bottom: 90px;
 }
-
+.title_page{
+    margin-left: 20px;
+}
+.title_page p{
+    font-size: .8rem;
+}
+.tp1{
+    font-size: 3rem;
+    font-style: italic;
+    color:#30251f;
+    font-weight: bolder;
+}
+.tp2{
+    font-size: 3rem;
+    font-style: italic;
+    color: #a87945;
+    font-weight: bolder;
+}
 .product-items {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -68,7 +85,7 @@ body {
 .product-items .rating {
     flex: 0 0 auto;
     color: #c89b45;
-    font-family: Arial, sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 0.72rem;
     letter-spacing: 1px;
     white-space: nowrap;
@@ -78,7 +95,7 @@ body {
     min-height: 36px;
     margin: 0 0 9px;
     color: #82766e;
-    font-family: Arial, sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 0.76rem;
     font-weight: normal;
     line-height: 1.4;
@@ -90,7 +107,7 @@ body {
     bottom: 12px;
     margin: 0;
     color: #30251f;
-    font-family: Georgia, serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 1rem;
     font-weight: bold;
 }
@@ -110,7 +127,7 @@ body {
     border-radius: 18px;
     background: #68432f;
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 0;
     font-weight: bold;
     line-height: 1;
@@ -136,7 +153,7 @@ body {
     bottom: 10px;
     height: 34px;
     text-align: center;
-    font-family: Arial, sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-weight: bold;
     user-select: none;
 }
@@ -181,15 +198,12 @@ body {
     bottom: 0;
     z-index: 10;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     gap: 16px;
-    background: #68432f;
-    color: #fff;
     padding: 13px 26px;
-    font-family: Arial, sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-weight: bold;
-    box-shadow: 0 -3px 12px rgba(45, 28, 18, 0.12);
 }
 
 .order-bar p {
@@ -199,11 +213,11 @@ body {
 .order-bar button {
     background: #e8b84e;
     color: #30251f;
-    border: none;
     border-radius: 20px;
     padding: 10px 24px;
     font-weight: bold;
     cursor: pointer;
+    border: none;
 }
 
 .order-bar button:hover {
