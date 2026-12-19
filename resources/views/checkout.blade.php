@@ -422,5 +422,9 @@
 @endsection
 
 @push('scripts')
+<script>
+    window.isLoggedIn = @json(auth()->check());
+    window.loginUrl   = "{{ route('login', ['redirect' => 'checkout']) }}";
+</script>
 <script src="{{ asset('js/checkout.js') }}" defer></script>
 @endpush

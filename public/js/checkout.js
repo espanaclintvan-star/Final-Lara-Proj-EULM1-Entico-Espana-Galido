@@ -1,4 +1,3 @@
-
 /* =====================================================
    CAFÉ ETHEREAL — CHECKOUT
    Shared cart key: cafeEtherealCart
@@ -797,6 +796,13 @@ document.addEventListener("DOMContentLoaded", function () {
     checkoutForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
+
+        // NOT LOGGED IN: send to login, then come back to checkout.
+        // (window.isLoggedIn and window.loginUrl are set in checkout.blade.php)
+        if (!window.isLoggedIn) {
+            window.location.href = window.loginUrl || "/login?redirect=checkout";
+            return;
+        }
 
         checkoutError.textContent = "";
 

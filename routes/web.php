@@ -9,47 +9,54 @@ Route::get('/', function () {
     return redirect()->route('home');
 });
 
-// Dashboard
+// Dashboard - accessible only after login
 Route::get('/dashboard', function () {
     return view('home');
 })->middleware('auth')->name('home');
 
-// Product Page
+// Product Page - Public
 Route::get('/product', function () {
     return view('product');
 })->name('product');
 
-// About Page
+// About Page - Public
 Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-// Contact Page
+// Contact Page - Public
 Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
-// Checkout Page
+// Checkout / Cart - Public
 Route::get('/checkout', function () {
     return view('checkout');
 })->name('checkout');
 
-// Login page
+// Login Page
 Route::get('/login', function () {
+
+    // Redirect the user to checkout after successful login
+    if (request()->query('redirect') === 'checkout') {
+        session()->put('url.intended', route('checkout'));
+    }
+
     return view('login');
+
 })->middleware('guest')->name('login');
 
-// Login submission
+// Login Submission
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('guest')
     ->name('login.store');
 
-// Registration page
+// Sign Up Page
 Route::get('/signup', function () {
     return view('signup');
 })->middleware('guest')->name('signup');
 
-// Registration submission
+// Registration Submission
 Route::post('/signup', [AuthController::class, 'register'])
     ->middleware('guest')
     ->name('signup.store');
