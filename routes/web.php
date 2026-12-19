@@ -1,18 +1,12 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
-// Main page
+// Home Page - Public
 Route::get('/', function () {
-    return redirect()->route('home');
-});
-
-// Dashboard - accessible only after login
-Route::get('/dashboard', function () {
     return view('home');
-})->middleware('auth')->name('home');
+})->name('home');
 
 // Product Page - Public
 Route::get('/product', function () {
