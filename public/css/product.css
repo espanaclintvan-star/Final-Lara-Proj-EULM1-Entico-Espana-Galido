@@ -1,17 +1,32 @@
-/* Product menu page */
+
+/* =========================================
+   CAFÉ ETHEREAL - PRODUCT PAGE
+   ========================================= */
+
+/* Page */
+html,
 body {
+    margin: 0;
+    padding: 0;
     background: #f7f3ee;
     font-family: "DM Sans", sans-serif;
     color: #30251f;
-    padding-bottom: 90px;
 }
+
+/* =========================================
+   PRODUCT PAGE HEADING
+   ========================================= */
+
 .checkout-heading {
-    max-width: 1400px;
-    margin: 32px auto 10px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 32px auto 0;
+    padding: 0 26px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 25px;
+    box-sizing: border-box;
 }
 
 .checkout-heading-content {
@@ -20,7 +35,7 @@ body {
 
 .section-label {
     display: inline-block;
-    color:#a66b3f;
+    color: #a66b3f;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 3px;
@@ -29,7 +44,7 @@ body {
 
 .checkout-heading h1 {
     margin: 9px 0 10px;
-    color:#351d13;
+    color: #351d13;
     font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(36px, 4.5vw, 54px);
     font-weight: 600;
@@ -37,14 +52,26 @@ body {
     letter-spacing: -1.3px;
 }
 
+.checkout-heading p {
+    margin: 0;
+    color: #82766e;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PRODUCT GRID
+   ========================================= */
 
 .product-items {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
+    width: 100%;
     max-width: 1280px;
     margin: 0 auto;
     padding: 32px 26px 40px;
+    box-sizing: border-box;
 }
 
 .product-items > div {
@@ -56,9 +83,7 @@ body {
     overflow: hidden;
     box-shadow: 0 2px 7px rgba(62, 39, 25, 0.08);
     padding-bottom: 0;
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .product-items > div:hover {
@@ -66,6 +91,7 @@ body {
     box-shadow: 0 6px 16px rgba(62, 39, 25, 0.13);
 }
 
+/* Product Images */
 .product-items img {
     display: block;
     width: 100%;
@@ -79,12 +105,14 @@ body {
     transform: scale(1.08);
 }
 
+/* Product Details */
 .product-details {
     position: relative;
     min-height: 132px;
     padding: 11px 12px 54px;
 }
 
+/* Product Name and Rating */
 .product-heading {
     display: flex;
     align-items: flex-start;
@@ -94,6 +122,7 @@ body {
 
 .product-items h3 {
     color: #4f3021;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 1rem;
     line-height: 1.25;
     margin: 0 0 5px;
@@ -108,29 +137,32 @@ body {
     white-space: nowrap;
 }
 
+/* Product Description */
 .product-items .description {
     min-height: 36px;
     margin: 0 0 9px;
     color: #82766e;
-    font-family: "DM Sans", sans-serif;
     font-size: 0.76rem;
     font-weight: normal;
     line-height: 1.4;
 }
 
+/* Product Price */
 .product-items p {
     position: absolute;
     left: 12px;
     bottom: 12px;
     margin: 0;
     color: #30251f;
-    font-family: "DM Sans", sans-serif;
     font-size: 1rem;
     font-weight: bold;
 }
 
-/* Keep the original h1 plus control so product.js can keep using it.
-   The plus is visually presented as the Add button in the reference design. */
+/* =========================================
+   ADD BUTTON
+   Preserves existing product.js h1 control
+   ========================================= */
+
 .product-items h1 {
     position: absolute;
     right: 10px;
@@ -162,7 +194,10 @@ body {
     background: #4e3021;
 }
 
-/* Quantity controls used by the existing product selection logic */
+/* =========================================
+   QUANTITY CONTROLS
+   ========================================= */
+
 .product-items .minus,
 .product-items .qty {
     display: none;
@@ -207,20 +242,33 @@ body {
     background: #4e3021;
 }
 
-/* Fixed order summary bar */
+/* =========================================
+   ORDER SUMMARY / PAY HERE
+   Transparent background, right-side position
+   ========================================= */
+
 .order-bar {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 10;
+    right: 30px;
+    bottom: 20px;
+    left: auto;
+    z-index: 1000;
+
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 16px;
-    padding: 13px 26px;
+
+    width: auto;
+    padding: 0;
+
+    background: transparent;
+    color: #30251f;
     font-family: "DM Sans", sans-serif;
     font-weight: bold;
+
+    box-shadow: none;
+    box-sizing: border-box;
 }
 
 .order-bar p {
@@ -232,19 +280,92 @@ body {
     color: #30251f;
     border-radius: 20px;
     padding: 10px 24px;
+    font-family: "DM Sans", sans-serif;
     font-weight: bold;
     cursor: pointer;
     border: none;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .order-bar button:hover {
     background: #f2c968;
+    transform: translateY(-2px);
 }
 
+/* =========================================
+   FOOTER
+   Matches the About page footer design
+   ========================================= */
+
+.site-footer {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #49352e;
+    color: #fffcf7;
+    box-sizing: border-box;
+}
+
+.site-footer .footer-content {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 65px 26px 30px;
+    text-align: center;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+.site-footer h2 {
+    margin: 0 0 16px;
+    color: #fffcf7;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.site-footer p {
+    color: #e8dcd0;
+}
+
+.site-footer .footer-members {
+    margin: 32px 0;
+}
+
+.site-footer .footer-members p {
+    margin-bottom: 18px;
+    color: #c9b8a9;
+}
+
+.site-footer .footer-members span {
+    display: inline-block;
+    margin: 0 14px;
+    color: #fffcf7;
+    font-weight: 700;
+}
+
+.site-footer .copyright {
+    margin: 30px 0 0;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 252, 247, 0.18);
+    color: #e8dcd0;
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
 @media (max-width: 900px) {
+    .checkout-heading {
+        padding: 0 22px;
+    }
+
     .product-items {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 15px;
+        padding-left: 22px;
+        padding-right: 22px;
     }
 
     .product-items img {
@@ -253,6 +374,19 @@ body {
 }
 
 @media (max-width: 650px) {
+    .checkout-heading {
+        margin-top: 25px;
+        padding: 0 12px;
+    }
+
+    .checkout-heading h1 {
+        font-size: clamp(32px, 8vw, 42px);
+    }
+
+    .checkout-heading p {
+        font-size: 13px;
+    }
+
     .product-items {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -287,13 +421,21 @@ body {
     }
 
     .order-bar {
-        flex-wrap: wrap;
-        padding: 11px 14px;
-        font-size: 0.85rem;
+        right: 14px;
+        bottom: 14px;
+        gap: 10px;
     }
 
     .order-bar button {
         padding: 9px 17px;
+    }
+
+    .site-footer .footer-content {
+        padding: 45px 16px 25px;
+    }
+
+    .site-footer h2 {
+        font-size: 30px;
     }
 }
 
