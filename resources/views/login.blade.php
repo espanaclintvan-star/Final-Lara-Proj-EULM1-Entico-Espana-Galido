@@ -98,6 +98,7 @@
                                 type="button"
                                 id="togglePassword"
                                 class="toggle-password"
+                                aria-label="Show password"
                             >
                                 Show
                             </button>
@@ -129,3 +130,35 @@
 </section>
 
 @endsection
+
+@push('scripts')
+<script>
+    // Show / Hide password.
+    // Capture phase + stopImmediatePropagation so it still works
+    // even if another script also listens on this button.
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest('#togglePassword');
+
+        if (!button) {
+            return;
+        }
+
+        event.stopImmediatePropagation();
+
+        var input = document.getElementById('password');
+
+        if (!input) {
+            return;
+        }
+
+        var showing = input.type === 'text';
+
+        input.type = showing ? 'password' : 'text';
+        button.textContent = showing ? 'Show' : 'Hide';
+        button.setAttribute(
+            'aria-label',
+            showing ? 'Show password' : 'Hide password'
+        );
+    }, true);
+</script>
+@endpush

@@ -123,6 +123,41 @@
     box-shadow: 0 0 0 4px rgba(168, 121, 80, 0.18);
 }
 
+/* ---------- SHOW / HIDE PASSWORD ---------- */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 4.5rem;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    padding: 4px 6px;
+    border: none;
+    background: none;
+    color: var(--mocha);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--mocha-dark);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--caramel);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
 /* ---------- BUTTONS ---------- */
 
 .login-button {
@@ -212,4 +247,4 @@
     .login-description {
         font-size: 14px;
     }
-}   
+}

@@ -1,43 +1,39 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
-// Main page - only accessible after login
+// HOME - PUBLIC
 Route::get('/', function () {
-    return redirect()->route('home');
-});
-
-Route::get('/dashboard', function () {
     return view('home');
-<<<<<<< HEAD
 })->name('home');
 
+// PRODUCT - PUBLIC
 Route::get('/product', function () {
     return view('product');
 })->name('product');
-=======
-})->middleware('auth')->name('home');
->>>>>>> origin/main
 
-// Public pages
+// ABOUT - PUBLIC
 Route::get('/about', function () {
     return view('about');
 })->name('about');
 
+// CONTACT - PUBLIC
 Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
-<<<<<<< HEAD
-// CHECKOUT PAGE
+// CHECKOUT / CART - PUBLIC
 Route::get('/checkout', function () {
     return view('checkout');
 })->name('checkout');
-=======
-// Login page
+
+// LOGIN
 Route::get('/login', function () {
+    if (request()->query('redirect') === 'checkout') {
+        session()->put('url.intended', route('checkout'));
+    }
+
     return view('login');
 })->middleware('guest')->name('login');
 
@@ -45,7 +41,7 @@ Route::post('/login', [AuthController::class, 'login'])
     ->middleware('guest')
     ->name('login.store');
 
-// Registration page
+// SIGN UP
 Route::get('/signup', function () {
     return view('signup');
 })->middleware('guest')->name('signup');
@@ -54,8 +50,7 @@ Route::post('/signup', [AuthController::class, 'register'])
     ->middleware('guest')
     ->name('signup.store');
 
-// Logout
+// LOGOUT
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
->>>>>>> origin/main

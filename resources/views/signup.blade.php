@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Sign Up | Café Ethereal')
@@ -77,14 +76,25 @@
             <div class="form-group">
                 <label for="password">Password</label>
 
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Create a password"
-                    autocomplete="new-password"
-                    required
-                >
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="password"
+                        aria-label="Show password"
+                    >
+                        Show
+                    </button>
+                </div>
 
                 <small class="error-message"></small>
             </div>
@@ -92,14 +102,25 @@
             <div class="form-group">
                 <label for="confirmPassword">Confirm Password</label>
 
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    name="password_confirmation"
-                    placeholder="Confirm your password"
-                    autocomplete="new-password"
-                    required
-                >
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="password_confirmation"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="confirmPassword"
+                        aria-label="Show password"
+                    >
+                        Show
+                    </button>
+                </div>
 
                 <small class="error-message"></small>
             </div>
@@ -125,3 +146,27 @@
 </section>
 
 @endsection
+
+@push('scripts')
+<script>
+    // Show / Hide password toggles
+    document.querySelectorAll('.toggle-password').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var input = document.getElementById(button.dataset.target);
+
+            if (!input) {
+                return;
+            }
+
+            var showing = input.type === 'text';
+
+            input.type = showing ? 'password' : 'text';
+            button.textContent = showing ? 'Show' : 'Hide';
+            button.setAttribute(
+                'aria-label',
+                showing ? 'Show password' : 'Hide password'
+            );
+        });
+    });
+</script>
+@endpush
