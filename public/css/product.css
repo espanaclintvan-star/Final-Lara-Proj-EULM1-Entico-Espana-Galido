@@ -1,97 +1,230 @@
+
+/* =========================================
+   CAFÉ ETHEREAL - PRODUCT PAGE
+   ========================================= */
+
+/* Page */
+html,
 body {
-    background: #f4f1ec;
-    font-family: Georgia, serif;
-    color: #2b2b2b;
-    padding-bottom: 80px;
+    margin: 0;
+    padding: 0;
+    background: #f7f3ee;
+    font-family: "DM Sans", sans-serif;
+    color: #30251f;
 }
+
+/* =========================================
+   PRODUCT PAGE HEADING
+   ========================================= */
+
+.checkout-heading {
+    width: 100%;
+    max-width: 1280px;
+    margin: 32px auto 0;
+    padding: 0 26px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+.checkout-heading-content {
+    max-width: 760px;
+}
+
+.section-label {
+    display: inline-block;
+    color: #a66b3f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.5;
+}
+
+.checkout-heading h1 {
+    margin: 9px 0 10px;
+    color: #351d13;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(36px, 4.5vw, 54px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -1.3px;
+}
+
+.checkout-heading p {
+    margin: 0;
+    color: #82766e;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PRODUCT GRID
+   ========================================= */
 
 .product-items {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 24px;
-    max-width: 1100px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 40px 20px;
+    padding: 32px 26px 40px;
+    box-sizing: border-box;
 }
 
 .product-items > div {
     position: relative;
-    background: white;
+    min-width: 0;
+    background: #fffdfb;
+    border: 1px solid #e9dfd7;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    padding-bottom: 60px;
+    box-shadow: 0 2px 7px rgba(62, 39, 25, 0.08);
+    padding-bottom: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.product-items > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(62, 39, 25, 0.13);
+}
+
+/* Product Images */
 .product-items img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
     display: block;
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
     cursor: pointer;
-    transition: transform 0.3s;
+    transition: transform 0.3s ease;
 }
 
 .product-items img.active {
     transform: scale(1.08);
 }
 
-.product-items h3 {
-    color: #6b4226;
-    margin: 14px 16px 4px;
+/* Product Details */
+.product-details {
+    position: relative;
+    min-height: 132px;
+    padding: 11px 12px 54px;
 }
 
+/* Product Name and Rating */
+.product-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 7px;
+}
+
+.product-items h3 {
+    color: #4f3021;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.25;
+    margin: 0 0 5px;
+}
+
+.product-items .rating {
+    flex: 0 0 auto;
+    color: #c89b45;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Product Description */
+.product-items .description {
+    min-height: 36px;
+    margin: 0 0 9px;
+    color: #82766e;
+    font-size: 0.76rem;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+/* Product Price */
 .product-items p {
-    margin: 0 16px;
-    font-family: Arial, sans-serif;
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    margin: 0;
+    color: #30251f;
+    font-size: 1rem;
     font-weight: bold;
 }
 
+/* =========================================
+   ADD BUTTON
+   Preserves existing product.js h1 control
+   ========================================= */
+
 .product-items h1 {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
-    width: 36px;
-    height: 36px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 34px;
     margin: 0;
-    border-radius: 50%;
-    background: #6b4226;
+    border-radius: 18px;
+    background: #68432f;
     color: white;
-    font-size: 1.4rem;
-    text-align: center;
-    line-height: 36px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0;
+    font-weight: bold;
+    line-height: 1;
     cursor: pointer;
     user-select: none;
+    transition: background 0.2s ease;
 }
 
-/* "-" button and quantity (hidden until the item is chosen) */
+.product-items h1::after {
+    content: "＋ Add";
+    font-size: 0.78rem;
+}
+
+.product-items h1:hover {
+    background: #4e3021;
+}
+
+/* =========================================
+   QUANTITY CONTROLS
+   ========================================= */
+
 .product-items .minus,
 .product-items .qty {
     display: none;
     position: absolute;
-    bottom: 12px;
-    height: 36px;
+    bottom: 10px;
+    height: 34px;
     text-align: center;
-    font-family: Arial, sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-weight: bold;
     user-select: none;
 }
 
 .product-items .qty {
-    right: 56px;
-    width: 30px;
-    line-height: 36px;
+    right: 91px;
+    width: 28px;
+    line-height: 34px;
 }
 
 .product-items .minus {
-    right: 90px;
-    width: 32px;
-    height: 32px;
-    border: 2px solid #6b4226;
+    right: 121px;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #68432f;
     border-radius: 50%;
-    line-height: 30px;
-    color: #6b4226;
-    font-size: 1.3rem;
+    line-height: 26px;
+    color: #68432f;
+    font-size: 1.2rem;
     cursor: pointer;
 }
 
@@ -101,25 +234,41 @@ body {
 }
 
 .product-items > .selected {
-    outline: 2px solid #6b4226;
+    outline: 2px solid #a87945;
+    outline-offset: -2px;
 }
 
-/* bottom bar */
+.product-items > .selected h1 {
+    background: #4e3021;
+}
+
+/* =========================================
+   ORDER SUMMARY / PAY HERE
+   Transparent background, right-side position
+   ========================================= */
+
 .order-bar {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 10;
+    right: 30px;
+    bottom: 20px;
+    left: auto;
+    z-index: 1000;
+
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     gap: 16px;
-    background: #6b4226;
-    color: white;
-    padding: 14px 24px;
-    font-family: Arial, sans-serif;
+
+    width: auto;
+    padding: 0;
+
+    background: transparent;
+    color: #30251f;
+    font-family: "DM Sans", sans-serif;
     font-weight: bold;
+
+    box-shadow: none;
+    box-sizing: border-box;
 }
 
 .order-bar p {
@@ -127,17 +276,175 @@ body {
 }
 
 .order-bar button {
-    background: #f5b82e;
-    color: #2b2b2b;
-    border: none;
+    background: #e8b84e;
+    color: #30251f;
     border-radius: 20px;
     padding: 10px 24px;
+    font-family: "DM Sans", sans-serif;
     font-weight: bold;
     cursor: pointer;
+    border: none;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
-@media (max-width: 500px) {
+.order-bar button:hover {
+    background: #f2c968;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   FOOTER
+   Matches the About page footer design
+   ========================================= */
+
+.site-footer {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #49352e;
+    color: #fffcf7;
+    box-sizing: border-box;
+}
+
+.site-footer .footer-content {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 65px 26px 30px;
+    text-align: center;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+.site-footer h2 {
+    margin: 0 0 16px;
+    color: #fffcf7;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.site-footer p {
+    color: #e8dcd0;
+}
+
+.site-footer .footer-members {
+    margin: 32px 0;
+}
+
+.site-footer .footer-members p {
+    margin-bottom: 18px;
+    color: #c9b8a9;
+}
+
+.site-footer .footer-members span {
+    display: inline-block;
+    margin: 0 14px;
+    color: #fffcf7;
+    font-weight: 700;
+}
+
+.site-footer .copyright {
+    margin: 30px 0 0;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 252, 247, 0.18);
+    color: #e8dcd0;
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 900px) {
+    .checkout-heading {
+        padding: 0 22px;
+    }
+
+    .product-items {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .product-items img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 650px) {
+    .checkout-heading {
+        margin-top: 25px;
+        padding: 0 12px;
+    }
+
+    .checkout-heading h1 {
+        font-size: clamp(32px, 8vw, 42px);
+    }
+
+    .checkout-heading p {
+        font-size: 13px;
+    }
+
+    .product-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 20px 12px 30px;
+    }
+
+    .product-items img {
+        height: 150px;
+    }
+
+    .product-details {
+        padding: 10px 10px 52px;
+    }
+
+    .product-items h3 {
+        font-size: 0.9rem;
+    }
+
+    .product-items .description {
+        font-size: 0.7rem;
+    }
+
+    .product-items p {
+        left: 10px;
+        font-size: 0.92rem;
+    }
+
+    .product-items h1 {
+        right: 8px;
+        bottom: 9px;
+        width: 68px;
+    }
+
+    .order-bar {
+        right: 14px;
+        bottom: 14px;
+        gap: 10px;
+    }
+
+    .order-bar button {
+        padding: 9px 17px;
+    }
+
+    .site-footer .footer-content {
+        padding: 45px 16px 25px;
+    }
+
+    .site-footer h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 380px) {
     .product-items {
         grid-template-columns: 1fr;
+    }
+
+    .product-items img {
+        height: 190px;
     }
 }

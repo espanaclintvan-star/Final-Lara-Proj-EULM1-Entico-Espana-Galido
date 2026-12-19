@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,19 +8,15 @@
 
     <meta name="description" content="Café Ethereal - A little escape in every cup.">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Shared Stylesheet -->
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-    <!-- Individual Page Styles -->
     @stack('styles')
 
-    <!-- Navigation Styles -->
     <style>
         .nav-cart-link {
             display: inline-flex;
@@ -41,7 +36,7 @@
 
         .nav-cart-link:hover {
             background: var(--espresso, #49352E);
-            color: #fff;
+            color: white;
         }
 
         .nav-cart-icon {
@@ -68,7 +63,6 @@
             color: var(--espresso, #49352E);
         }
 
-        /* Profile Dropdown */
         .profile-dropdown {
             position: relative;
             display: inline-block;
@@ -88,6 +82,11 @@
 
         .profile-icon-button::-webkit-details-marker {
             display: none;
+        }
+
+        /* Logged-out profile icon is a plain link to the login page */
+        a.profile-icon-button {
+            text-decoration: none;
         }
 
         .profile-menu {
@@ -140,96 +139,107 @@
 
 <body>
 
-    <!-- Navigation Bar -->
     <header class="site-header">
         <nav class="navbar">
 
-            <!-- Brand Logo -->
-            <a href="{{ url('/') }}" class="brand-logo">
+            <a href="{{ route('home') }}" class="brand-logo">
                 Café <span>Ethereal.</span>
             </a>
 
-            <!-- Navigation Links -->
             <div class="nav-links">
 
-                <a href="{{ url('/') }}">Home</a>
+                <a href="{{ route('home') }}">Home</a>
 
-                <a href="{{ url('/product') }}">Product</a>
+                <a href="{{ route('product') }}">Product</a>
 
-                <a href="{{ url('/about') }}">About</a>
+                <a href="{{ route('about') }}">About</a>
 
-                <a href="{{ url('/contact') }}">Contact</a>
+                <a href="{{ route('contact') }}">Contact</a>
 
-                <!-- Shopping Cart: Opens Checkout -->
+                <!-- CART OPENS CHECKOUT -->
                 <a
                     href="{{ route('checkout') }}"
                     class="nav-cart-link"
-                    aria-label="Open shopping cart and checkout"
+                    aria-label="View shopping cart"
                     title="View Cart"
                 >
                     <span class="nav-cart-icon" aria-hidden="true">🛒</span>
-
                     <span class="nav-cart-count" id="cart-count">0</span>
                 </a>
 
-                <!-- Profile Icon Dropdown -->
-                <details class="profile-dropdown">
-
-                    <summary
-                        class="profile-icon-button"
-                        aria-label="Account menu"
-                        title="Account"
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="23"
-                            height="23"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.7"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
+                <!-- PROFILE -->
+                @guest
+                    {{-- NOT LOGGED IN: profile icon goes straight to the login page --}}
+                    <div class="profile-dropdown">
+                        <a
+                            href="{{ route('login') }}"
+                            class="profile-icon-button"
+                            aria-label="Log in"
+                            title="Log in"
                         >
-                            <circle cx="12" cy="8" r="4"></circle>
-                            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
-                        </svg>
-                    </summary>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="23"
+                                height="23"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+                            </svg>
+                        </a>
+                    </div>
+                @endguest
 
-                    <div class="profile-menu">
+                @auth
+                    {{-- LOGGED IN: profile icon opens the dropdown with Logout --}}
+                    <details class="profile-dropdown">
 
-                        @guest
-                            <a href="{{ route('login') }}">
-                                Login
-                            </a>
-                        @endguest
+                        <summary
+                            class="profile-icon-button"
+                            aria-label="Account menu"
+                            title="Account"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="23"
+                                height="23"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+                            </svg>
+                        </summary>
 
-                        @auth
+                        <div class="profile-menu">
                             <form action="{{ route('logout') }}" method="POST">
                                 @csrf
-
-                                <button type="submit">
-                                    Logout
-                                </button>
+                                <button type="submit">Logout</button>
                             </form>
-                        @endauth
+                        </div>
 
-                    </div>
-
-                </details>
+                    </details>
+                @endauth
 
             </div>
-
         </nav>
     </header>
 
-    <!-- Main Page Content -->
     <main>
         @yield('content')
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-content">
 
@@ -252,17 +262,16 @@
         </div>
     </footer>
 
-    <!-- Navigation Cart Counter -->
+    <!-- CART COUNTER -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
 
-            const cartCountElement = document.getElementById('cart-count');
+            const cartCountElement =
+                document.getElementById('cart-count');
 
             function updateNavigationCart() {
 
-                if (!cartCountElement) {
-                    return;
-                }
+                if (!cartCountElement) return;
 
                 let cart = [];
 
@@ -280,30 +289,40 @@
                 }
 
                 const totalItems = cart.reduce(function (total, item) {
-                    return total + Math.max(0, Number(item.quantity) || 0);
+                    return total + Math.max(
+                        0,
+                        Number(item.quantity) || 0
+                    );
                 }, 0);
 
                 cartCountElement.textContent = totalItems;
             }
 
-            // Initial cart count
             updateNavigationCart();
 
-            // Update when cart changes on the current page
-            window.addEventListener('cartUpdated', updateNavigationCart);
+            window.addEventListener(
+                'cartUpdated',
+                updateNavigationCart
+            );
 
-            // Update when localStorage changes in another tab
-            window.addEventListener('storage', updateNavigationCart);
+            window.addEventListener(
+                'storage',
+                updateNavigationCart
+            );
 
-            // Refresh count when returning to the page
-            window.addEventListener('focus', updateNavigationCart);
+            window.addEventListener(
+                'focus',
+                updateNavigationCart
+            );
 
-            window.addEventListener('pageshow', updateNavigationCart);
+            window.addEventListener(
+                'pageshow',
+                updateNavigationCart
+            );
 
         });
     </script>
 
-    <!-- Individual Page Scripts -->
     @stack('scripts')
 
 </body>

@@ -24,7 +24,8 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home');
+        // Goes back to checkout if the user came from there, otherwise home
+        return redirect()->intended(route('home'));
     }
 
     public function login(Request $request)
@@ -37,6 +38,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
+            // Goes back to checkout if the user came from there, otherwise home
             return redirect()->intended(route('home'));
         }
 

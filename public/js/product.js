@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // ==========================================
@@ -288,7 +287,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Remove one " + product.name
             );
 
-            card.insertBefore(minusButton, plusButton);
+            plusButton.parentNode.insertBefore(minusButton, plusButton);
         }
 
         // Create quantity display.
@@ -300,7 +299,7 @@ document.addEventListener("DOMContentLoaded", function () {
             quantityElement.className = "qty";
             quantityElement.textContent = "0";
 
-            card.insertBefore(quantityElement, plusButton);
+            plusButton.parentNode.insertBefore(quantityElement, plusButton);
         }
 
         // Configure plus button.
